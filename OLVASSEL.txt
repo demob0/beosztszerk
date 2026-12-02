@@ -1,0 +1,26 @@
+BEOSZTÁS SZERKESZTŐ – TELEPÍTÉS NETLIFYRA
+
+Mi van a csomagban
+  public/index.html                  maga az oldal
+  netlify/functions/data.mjs         az adattároló (Netlify függvény, a Netlify saját tárhelyét használja)
+  netlify/functions/package.json     a függvény egyetlen függősége
+  netlify.toml                       beállítás
+
+Telepítés GitHubon keresztül (ez a biztos út)
+  1. github.com: ingyenes fiók, majd New repository (lehet privát), pl. "beosztas".
+  2. Csomagold ki ezt a zip-et a gépeden. A repositoryban: Add file > Upload files,
+     húzd be a kicsomagolt mappa TARTALMÁT (public mappa, netlify mappa, netlify.toml), majd Commit.
+  3. Netlify: Add new site > Import an existing project > GitHub > válaszd ki a repositoryt.
+     A beállításokat ne módosítsd (a netlify.toml tartalmazza), Deploy.
+  4. Nyisd meg az oldal címét. Az első megnyitáskor jelszót kell megadnod, ezzel lépsz be minden eszközön.
+     Telepítés után rögtön ezt tedd meg, mert az első látogató állítja be a jelszót.
+
+Másik mód: Netlify CLI (ha van Node.js a gépeden)
+  npm i -g netlify-cli
+  netlify login
+  a kicsomagolt mappában: netlify deploy --prod
+
+Megjegyzések
+  - Az adatok a Netlify Blobs tárhelyen vannak, minden mentésnél készül egy tartalék is ("backup").
+  - A sima fogd-és-vidd feltöltés (csak az index.html) nem elég, mert a függvény nem települ vele.
+  - Ha valami nem működik, a Dolgozók fül > Tárhely teszt kiírja az okot.
